@@ -1,0 +1,13 @@
+{% extends "realty/base.html" %}
+{% block title %}Редактировать объект — RealtyPro{% endblock %}
+{% block content %}
+  <div class="card">
+    <h2>Редактировать объект: {{ property.title }}</h2>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn">Сохранить изменения</button>
+      <a href="{% url 'realty:crm_dashboard' %}" class="btn" style="background:#64748b;">Отмена</a>
+    </form>
+  </div>
+{% endblock %}

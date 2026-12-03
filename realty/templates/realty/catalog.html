@@ -1,0 +1,56 @@
+{% extends "realty/base.html" %}
+{% block title %}Витрина объектов — RealtyPro{% endblock %}
+{% block content %}
+  <div class="card">
+    <h2>Актуальные объекты недвижимости</h2>
+    <form method="get" class="grid">
+      <div>
+        <label>Тип сделки</label>
+        <select name="deal_type">
+          <option value="">Все</option>
+          <option value="sale" {% if deal_type == "sale" %}selected{% endif %}>Покупка / Продажа</option>
+          <option value="rent" {% if deal_type == "rent" %}selected{% endif %}>Аренда</option>
+        </select>
+      </div>
+      <div>
+        <label>Тип объекта</label>
+        <select name="property_type">
+          <option value="">Все</option>
+          <option value="apartment" {% if property_type == "apartment" %}selected{% endif %}>Квартира</option>
+          <option value="house" {% if property_type == "house" %}selected{% endif %}>Дом / Коттедж</option>
+          <option value="commercial" {% if property_type == "commercial" %}selected{% endif %}>Коммерческая</option>
+          <option value="land" {% if property_type == "land" %}selected{% endif %}>Участок</option>
+        </select>
+      </div>
+      <div>
+        <label>Цена от</label>
+        <input type="number" name="min_price" value="{{ min_price }}">
+      </div>
+      <div>
+        <label>Цена до</label>
+        <input type="number" name="max_price" value="{{ max_price }}">
+      </div>
+      <div style="grid-column: 1 / -1;">
+        <button type="submit" class="btn">Применить фильтр</button>
+        <a href="{% url 'realty:catalog' %}" class="btn" style="background:#64748b;">Сбросить</a>
+      </div>
+    </form>
+  </div>
+
+  <div class="grid">
+    {% for item in properties %}
+      <div class="card">
+        <h3>{{ item.title }}</h3>
+        {% if item.image %}
+          <img src="{{ item.image.url }}" alt="{{ item.title }}" style="width:100%; height:180px; object-fit:cover; border-radius:8px; margin-bottom:10px;">
+        {% endif %}
+        <p><strong>{{ item.get_deal_type_display }}</strong> · {{ item.get_property_type_display }}</p>
+        <p>Район: {{ item.district }}<br>Комнат: {{ item.rooms }} · Площадь: {{ item.area }} м²</p>
+        <p><strong>Цена: {{ item.price }}</strong></p>
+        <a href="{% url 'realty:property_detail' item.pk %}" class="btn">Подробнее</a>
+      </div>
+    {% empty %}
+      <div class="card">Объектов по заданным условиям пока нет. Добавьте их в «Панели риэлтора».</div>
+    {% endfor %}
+  </div>
+{% endblock %}

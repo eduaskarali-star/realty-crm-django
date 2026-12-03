@@ -1,0 +1,19 @@
+{% extends "realty/base.html" %}
+{% block title %}{{ property.title }} — RealtyPro{% endblock %}
+{% block content %}
+  <div class="card">
+    <h2>{{ property.title }}</h2>
+    {% if property.image %}
+      <img src="{{ property.image.url }}" alt="{{ property.title }}" style="max-width:100%; max-height:420px; object-fit:cover; border-radius:8px; margin-bottom:14px;">
+    {% endif %}
+    <p><strong>Тип сделки:</strong> {{ property.get_deal_type_display }}</p>
+    <p><strong>Тип недвижимости:</strong> {{ property.get_property_type_display }}</p>
+    <p><strong>Статус:</strong> {{ property.get_status_display }}</p>
+    <p><strong>Район:</strong> {{ property.district }} | <strong>Адрес:</strong> {{ property.address }}</p>
+    <p><strong>Комнат:</strong> {{ property.rooms }} | <strong>Площадь:</strong> {{ property.area }} м²</p>
+    <p><strong>Цена:</strong> {{ property.price }}</p>
+    <p>{{ property.description|linebreaks }}</p>
+    <a href="{% url 'realty:property_edit' property.pk %}" class="btn">Редактировать объект</a>
+    <a href="{% url 'realty:catalog' %}" class="btn" style="background:#64748b;">Назад в витрину</a>
+  </div>
+{% endblock %}
